@@ -138,15 +138,16 @@ ll calculate_d(ll etf, ll e, ll p, ll q)
 }
 ll pow_mod(ll b, ll p, ll m)
 {
-    ll temp,temp2;
-    temp=(ll)(pow(b,2))%m;
-    temp2=b%m;
-    if(p%2==0)
+    b=b%m;
+    ll ans=1;
+    while(p>=1)
     {
-        return ((ll)pow(temp,p/2))%m;
+        if(p%2==1)
+        {
+            ans=(ans*b)%m;
+        }
+        b=(b*b)%m;
+        p=p/2;
     }
-    else
-    {
-        return ((((ll)pow(temp,(p-1)/2)))*temp2)%m;
-    }
+    return ans;
 }
